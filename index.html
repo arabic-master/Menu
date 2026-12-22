@@ -1,12 +1,311 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Menu</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic Master Family Restaurant - Menu</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff8e6;color:#261a10;line-height:1.45}
+header{background:#9f1212;color:#fff;text-align:center;padding:24px 16px}
+header h1{margin:0;font-size:2rem;color:#ffd23f}
+header p{margin:4px 0}
+nav{position:sticky;top:0;background:#ffd23f;display:flex;gap:8px;overflow-x:auto;padding:10px 12px}
+nav a{white-space:nowrap;background:#fff;color:#9f1212;border-radius:20px;padding:6px 14px;text-decoration:none;font-weight:600}
+main{max-width:640px;margin:auto;padding:0 12px 24px}
+section{scroll-margin-top:60px}
+h2{background:#9f1212;color:#fff;border-radius:8px;padding:8px 12px;font-size:1.15rem;margin:24px 0 6px}
+h3{color:#9f1212;margin:14px 0 2px;font-size:1rem}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 4px;border-bottom:1px dashed #d9c79a}
+.price{font-weight:700;white-space:nowrap}
+.note{font-size:.85rem;color:#6b5a45;margin:2px 4px}
+[dir=rtl]{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;line-height:2}
+footer{background:#261a10;color:#fff;text-align:center;padding:20px 16px}
+footer a{color:#ffd23f}
+</style>
 </head>
 <body>
-  <h1>Restaurant Menu</h1>
-  <p>Chicken Karahi: Rs. 000</p>
+<header>
+<h1>Arabic Master</h1>
+<p>Family Restaurant &middot; Pizza &middot; Shawarma &middot; BBQ</p>
+<p>Eat Fresh, Feel Fresh</p>
+</header>
+<nav></nav>
+<main></main>
+<footer>
+<p><strong>Call for delivery</strong><br>UAN: <a href="tel:03041111919">0304-1111919</a><br>
+WhatsApp: <a href="https://wa.me/923099551111">0309-955 11 11</a><br>
+WhatsApp: <a href="https://wa.me/923021215555">0302-121 55 55</a></p>
+<p>Gulfishan Colony, Jhang Road, FSD<br>Near McDonald, Gate Square, FSD<br>Lasani Pulli, Sargodha Road, FSD</p>
+</footer>
+<script>
+// HOW TO EDIT: one item per line, as  Name | price
+// "# Title" starts a section, "## Title" a sub-heading, "> text" a small note.
+const MENU = `
+# Deals
+> Cake slice free with these deals
+Deal 1: 2 Malai Boti Shawarma, 2 Chicken Shawarma, 1 Litre Drink | 1190
+Deal 2: 3 Zinger Burgers, 1 Litre Drink | 1250
+Deal 3: 1 Large Pizza Regular, 1 Litre Drink | 1650
+Deal 4: 1 Large Pizza Special Master, 1 Litre Drink | 1750
+Deal 5: 1 Medium Pizza Reg, 1 Master Pasta F1, 1 Al-Faham BBQ Shawarma, 1.5 Litre Drink | 2040
+Deal 6: 4 in 1 Pizza (1 XL Pizza with 4 Flavors), 1.5 Litre Drink | 2500
+Deal 7: 1 each Zinger, Malai Boti, Steak and Kabab Regular Shawarma, 1 Jumbo Shawarma, 1.5 Litre Drink | 1700
+Deal 8: 2 Large Pizza Special Master, 1.5 Litre Drink | 3300
+Deal 10: 1 Large Special Master Pizza, 5 Crispy Wings, 5 Nuggets, 1 Regular Fries, 1.5 Litre Drink | 2600
+Deal 11: 1 Medium Pizza Special Master, 500ml Drink | 1200
+Deal 12: 1 Large Pizza Special Master, 4 Zinger Burgers, 2 Drinks 1 Litre | 3290
+Deal 16: Square Large Pizza, 1 Litre Drink | 1950
+Friends Meal: Zinger Shawarma, Master Malai Boti Shawarma, Arabic Steak Shawarma, Zinger Burger, 1 Litre Drink | 1790
+WOW Meal: Regular Steak Shawarma, Arabic Malai Boti Shawarma, Zinger Shawarma, 5 Hot Wings, 1 Litre Drink | 1580
+Couple Meal: 2 Zinger Burgers, 5 Hot Wings, 500ml Drink | 1190
+
+# BBQ Platters
+Couple Platter (2 persons): 1 Chest Malai Piece, 2 Chicken Kabab, 1 Tikka Boti, 2 Plate Rice, 2 Raita, 1 Salad, 1 Litre Drink | 1950
+Friends Platter (4 persons): 1 Chest Malai Piece, 1 Dumpukht Leg, 1 Tikka Boti, 1 Candy Boti, 3 Chicken Kabab, 3 Plate Rice, 4 Raita, 1 Salad, 1.5 Litre Drink | 3600
+Master BBQ Platter (5 persons): 1 Chest Malai Piece, 1 Dumpukht Leg, 2 Tikka Boti, 2 Malai Boti, 1 Candy Boti, 2 Chicken Kabab, 2 Turkish Kabab, 5 Raita, 5 Naan, 5 Roti, 1 Salad, 2.25 Litre Drink | 4700
+
+# BBQ
+لیگ پیس | 460
+سینہ پیس | 500
+ملائی سینہ پیس | 550
+دم پخت لیگ | 490
+تکہ بوٹی | 240
+ملائی بوٹی | 350
+کینڈی بوٹی | 500
+چکن کباب | 220
+ترکش کباب | 270
+ریشمی کباب | 270
+ملائی چرغہ فل | 1600
+## New Arrival
+کستوری بوٹی | 380
+چٹخارہ بوٹی | 380
+گرین بوٹی | 350
+## Fish
+سپیشل گرلڈ فش (فی کلو) | 1850
+
+# Karahi
+> Prices: Full / Half
+## مٹن سپیشل
+لاہوری مٹن کڑاہی | 4200 / 2100
+بلیک پیپر مٹن کڑاہی | 4400 / 2200
+ماسٹر وائٹ مٹن کڑاہی | 4400 / 2200
+## بیف سپیشل
+لاہوری بیف کڑاہی | 3000 / 1600
+اچاری بیف کڑاہی | 3200 / 1600
+کریمی بلیک پیپر بیف کڑاہی | 3300 / 1650
+## چکن کڑاہی
+چکن لاہوری کڑاہی | 2000 / 1100
+چکن بلیک پیپر کڑاہی | 2200 / 1200
+چکن وائٹ کڑاہی | 2400 / 1250
+چکن اچاری کڑاہی | 2200 / 1100
+چکن شنواری کڑاہی | 2300 / 1200
+
+# Handi and Fry
+> Handi prices: Full / Half
+## چکن ہانڈی
+چکن ریڈ ہانڈی | 1200 / 800
+چکن اچاری ہانڈی | 1200 / 800
+مرغ مکھنی ہانڈی | 1300 / 900
+چکن جلفریزی | 1100
+## فرائی مصالحہ
+سینہ فرائی | 800
+ملائی سینہ فرائی | 920
+لیگ فرائی | 720
+تکہ فرائی | 700
+کباب مصالحہ | 700
+ملائی بوٹی مصالحہ | 900
+
+# Rice, Broast and Tandoor
+Arabic Chicken Pulao (1 person) | 330
+## Chicken Broast
+Quarter | 600
+Half | 1100
+Full | 2200
+## Tandoor and Sides
+سپیشل خمیری روٹی | 40
+روغنی نان | 80
+تندوری پراٹھا | 90
+رائتہ | 70
+سلاد | 120
+Russian Salad | 350
+
+# Pizza
+> All pizzas are made with our special BBQ chicken. Sizes: S / M / L / XL
+BBQ Chicken Tikka, Chicken Fajita, Chicken Supreme, Cheese Lover | 480 / 1100 / 1550 / 2100
+BBQ Master, BBQ Malai Boti | 520 / 1150 / 1650 / 2400
+BBQ Behari Kabab, BBQ Mughlai | 560 / 1300 / 1800 / 2500
+Super Extreme (Peri Peri, Original, Crunchy), Large | 2550
+Stuffer Pizza (Master, Cheese, Chicken, Kabab), M / L | 1350 / 1850
+Square Pizza (any special flavor), S / M / L | 580 / 1250 / 1850
+Extra Toppings, S / M / L / XL | 100 / 250 / 350 / 450
+Cheesy Rolls | 599
+Master Platter: 4 pcs Spin Roll, 5 Oven Baked Wings, Fries | 999
+
+# Shawarma
+## Regular
+Chicken | 220
+Bar B.Q. | 300
+Malai Boti | 320
+Kabab | 270
+Steak | 320
+Zinger | 300
+Jumbo | 400
+## Arabic
+Bar B.Q. | 470
+Malai Boti | 540
+Kabab | 500
+Steak | 480
+Zinger | 480
+Jumbo | 600
+## Master Arabic
+Bar B.Q. | 540
+Malai Boti | 580
+Kabab | 500
+Steak | 560
+Zinger | 520
+Jumbo | 700
+## Turkish
+Bar B.Q. | 600
+Malai Boti | 700
+Kabab | 600
+Steak | 660
+Zinger | 620
+Jumbo | 800
+## Platter Shawarma
+Regular Chicken | 470
+Bar B.Q. | 520
+Malai Boti | 600
+Kabab | 500
+Steak | 550
+Zinger | 550
+## Doner
+BBQ Tikka Doner | 350
+BBQ Malai Doner | 370
+
+# Burgers and Snacks
+## Burgers
+Zinger Burger | 390
+Chicken Patty Burger | 240
+Steak Burger | 350
+Grilled Burger | 420
+Pizza Burger | 450
+## Fried Chicken and Fries
+Hot Wings (10 pc) | 650
+Oven Baked Wings (10 pc) | 600
+Nuggets (10 pc) | 550
+Regular Fries | 300
+Family Fries | 450
+Loaded Fries | 550
+## Paratha Rolls
+Regular Chicken | 330
+Bar B.Q. | 360
+Malai Boti | 400
+Kabab | 340
+Steak | 380
+Zinger | 390
+Jumbo | 500
+## Sandwiches
+Pizza | 670
+Kabab | 400
+Bar B.Q. | 450
+Malai Boti | 550
+Steak | 500
+Jumbo | 700
+Club | 600
+## Pasta (F1 / F2)
+Flaming Pasta | 400 / 780
+Crunchy Pasta | 440 / 820
+Creamy Pasta | 400 / 780
+Master Pasta | 400 / 780
+
+# Drinks
+## Cold Drinks
+Tin Pack | 160
+Regular Drink | 70
+350ml Drink | 90
+500ml Drink | 130
+1 Litre Drink | 190
+1.5 Litre Drink | 230
+Mineral Water Small | 60
+Mineral Water Large | 120
+## Mocktails
+Lemonade | 220
+Mint Margarita | 170
+Blue Lemonade | 250
+Mint Lemonade | 270
+Cucumber Lemonade | 250
+Mohito | 340
+Mojito | 340
+Pina Colada | 350
+Cocktail | 350
+Master Mocktail | 350
+## Tea and Coffee
+Green Tea | 200
+Chocolate Tea | 200
+Karak Chai | 150
+Hot Chocolate | 400
+Espresso | 400
+Americano | 400
+Latte | 600
+Cappuccino | 550
+Espresso Macchiato | 470
+Arabic Special Coffee | 650
+Fresh Hot Milk | 300
+## Fresh Juices
+Mango | 300
+Strawberry | 300
+Watermelon | 240
+Apple | 250
+Musammi | 250
+Orange | 250
+Red Anar | 350
+White Anar | 350
+Papita | 250
+Alu Bukhara | 340
+Cocktail | 300
+Master Special | 300
+Cherry | 350
+## Ice Cream Shakes (400 each)
+Pistachio, Coconut, Strawberry, Praline, Chocolate, Mango, Vanilla, Caramel, Cream Scale, Peanut Butter, Oreo, Banana, Master, Cherry, Cookies, King Kulfa, Bunty | 400
+
+# Desserts
+## Ice Cream (per scoop)
+Kulfa | 90
+Pista, Coconut, Strawberry, Chocolate, Mango, Banana, Vanilla, Tutti Frutti, Praline | 80
+## Sweets
+Special Kheer | 250
+Fruit Custard | 200
+> Now introducing: Cakes, Brownies, Pastries, Muffins
+`;
+
+const main = document.querySelector('main'), nav = document.querySelector('nav');
+const urdu = /[\u0600-\u06FF]/;
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (cls) el.className = cls;
+  if (urdu.test(text) && !el.className) el.dir = 'rtl';
+  parent.appendChild(el);
+  return el;
+}
+let section = main;
+for (const line of MENU.split('\n').map(s => s.trim()).filter(Boolean)) {
+  if (line.startsWith('## ')) add(section, 'h3', line.slice(3));
+  else if (line.startsWith('# ')) {
+    section = add(main, 'section', '');
+    section.id = 's' + nav.children.length;
+    add(section, 'h2', line.slice(2));
+    add(nav, 'a', line.slice(2)).href = '#' + section.id;
+  } else if (line.startsWith('> ')) add(section, 'p', line.slice(2), 'note');
+  else {
+    const [name, price] = line.split('|').map(s => s.trim());
+    const row = add(section, 'div', '', 'row');
+    add(row, 'span', name);
+    add(row, 'span', 'Rs. ' + price, 'price');
+  }
+}
+</script>
 </body>
 </html>
